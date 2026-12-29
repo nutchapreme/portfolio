@@ -50,7 +50,7 @@ html.light .racer{--racer-muted:#4c5870}
     return dy < 0 ? 'UP' : 'DOWN';
   }
   const upright = p => { const s = dist(p[0], p[9]); return p[0][1] - p[12][1] > s * .75 && Math.abs(p[0][0] - p[12][0]) < s * 1.2; };
-  function Reader() {                                          // keeps the short histories (wai, approaching palm) and the emotion timers
+  function Reader() {                                          // keeps the short histories (approaching palm) and the emotion timers
     const HOLD = .25, STAY = 1.2; let wai = [], waiUntil = 0, palms = {}, emotion = 'NEUTRAL', cand = 'NEUTRAL', since = 0, until = 0, name = '';
     function isWai(h, now) {
       if (h.length === 2 && upright(h[0]) && upright(h[1])) {
@@ -70,7 +70,7 @@ html.light .racer{--racer-muted:#4c5870}
       const w = isWai(h, now); if (!h.length) { palms = {}; return ['IDLE', 'No hand']; }
       const near = approaching(h, sides, now);
       if (h.length === 2 && twoHandHeart(h[0], h[1])) return ['HAPPY', 'Two-handed heart'];
-      if (w) return ['RESPECTFUL', 'Wai'];
+      if (w) return ['RESPECTFUL', ''];                       // works, but no gesture name shown on screen
       for (const p of h) { const f = fingers(p), s = dist(p[0], p[9]);
         if (ily(p, f, s)) return ['HAPPY', 'I love you']; if (fingerHeart(p, f, s)) return ['HAPPY', 'Finger heart'];
         if (!f[0] && f[1] && !f[2] && !f[3]) return ['ANGRY', 'Rude!']; const d = thumb(p, f, s); if (d) return d === 'UP' ? ['PROUD', 'Thumbs up'] : ['SAD', 'Thumbs down']; }
@@ -89,7 +89,7 @@ html.light .racer{--racer-muted:#4c5870}
     if (!T || !T.GLTFLoader) { console.error('Racer: load three.js r128 and GLTFLoader first'); return null; }
     if (!document.getElementById('racer-css')) { const s = document.createElement('style'); s.id = 'racer-css'; s.textContent = CSS; document.head.appendChild(s); }
 
-    const DRAG = 'Pull an arm or a leg off. Drag him to spin, tap him to annoy him.', SHOW = 'Try a heart, a thumbs up or a wai. Video stays on your device.';
+    const DRAG = 'Pull an arm or a leg off. Drag him to spin, tap him to annoy him.', SHOW = 'Try a heart, a thumbs up or a thumbs down. Video stays on your device.';
     const box = document.createElement('div'); box.className = 'racer';
     box.innerHTML = `<canvas class="racer-gl" role="img" aria-label="Interactive 3D candy racer character"></canvas>
       <div class="racer-cam"><video muted playsinline></video><canvas></canvas></div>
