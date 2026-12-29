@@ -671,7 +671,6 @@ html.light .ride-again{color:#1e2a44}
 
 .nav-links{margin-left:0}
 @media(max-width:768px){.ride-again{margin-right:12px;top:1px}}
-
 /* tighter spacing */
 html{scroll-padding-top:18px}
 @media(min-width:769px){
@@ -688,6 +687,13 @@ html{scroll-padding-top:18px}
 .art-item{gap:6px}
 .art-circle{margin-bottom:14px}
 .art-grid{padding:8px 0}
+
+/* candy racer project: live 3D character in the popup */
+.proj-racer{position:relative;width:560px;max-width:100%;height:460px;flex-shrink:0;background:radial-gradient(ellipse at center,rgba(61,155,255,.14),transparent 70%);border:1px solid rgba(61,155,255,.15)}
+.proj-tag--wip{color:#ff9fd0;border-color:rgba(236,79,174,.5);background:rgba(236,79,174,.12)}
+html.light .proj-tag--wip{color:#9c1f68!important;border-color:rgba(236,79,174,.5)!important;background:rgba(236,79,174,.1)!important}
+@media(max-width:1100px){.proj-racer{width:100%;order:-1}}
+@media(max-width:600px){.proj-racer{height:400px}}
 </style>
 </head>
 
@@ -869,8 +875,15 @@ html{scroll-padding-top:18px}
       <div class="proj-tags"><span class="proj-tag">Altium Designer</span><span class="proj-tag">STM32H743</span><span class="proj-tag">PCB Layout</span><span class="proj-tag">Embedded Vision</span></div>
       <span href="#" class="proj-link">View project</span>
     </div>
-    <div class="proj-card" data-id="1">
+    <div class="proj-card" data-id="6">
       <span class="proj-num">02</span>
+      <h3 class="proj-title">Candy Racer: <br>Interactive Animatronic</h3>
+      <div class="proj-stack"><img class="ps-back" src="racer_back.png" alt="" onerror="this.remove()"/><img class="ps-front" src="racer_front.png" alt="Candy racer character, a striped helmet-shaped robot with pink arms and legs"/></div>
+      <div class="proj-tags"><span class="proj-tag proj-tag--wip">In progress</span><span class="proj-tag">Computer Vision</span><span class="proj-tag">MediaPipe</span><span class="proj-tag">Python</span><span class="proj-tag">Blender</span></div>
+      <span class="proj-link">Play with him</span>
+    </div>
+    <div class="proj-card" data-id="1">
+      <span class="proj-num">03</span>
       <h3 class="proj-title">NYU Rogue Aerospace: <br>Payload Board</h3>
       <div class="proj-stack"><img class="ps-back" src="Payload_back.png" alt="" onerror="this.remove()"/><img class="ps-front" src="Payload_front.png" alt="NYU Rogue Aerospace payload PCB"/></div>
       <p class="proj-desc">Designing the water-ballast payload for NYU’s rocketry team end to end — apogee detection, valve and motor actuation, embedded firmware, and a custom PCB taken from perfboard prototype to fabricated board.</p>
@@ -878,7 +891,7 @@ html{scroll-padding-top:18px}
       <span href="#" class="proj-link">View project</span>
     </div>
     <div class="proj-card" data-id="2">
-      <span class="proj-num">03</span>
+      <span class="proj-num">04</span>
       <h3 class="proj-title">Drone Flight Controller</h3>
       <div class="proj-stack"><img class="ps-back" src="Drone_back.png" alt="" onerror="this.remove()"/><img class="ps-front" src="Drone.png" alt="Drone Flight Controller PCB"/></div>
       <p class="proj-desc">Custom STM32F405-based quadcopter flight controller PCB with 4-motor ESC outputs, USB-C programming, SWD debug interface, and a 5–36V wide-input power system.</p>
@@ -886,7 +899,7 @@ html{scroll-padding-top:18px}
       <span href="#" class="proj-link">View project</span>
     </div>
     <div class="proj-card" data-id="3">
-      <span class="proj-num">04</span>
+      <span class="proj-num">05</span>
       <h3 class="proj-title">Custom STM32F405 Development Board</h3>
       <div class="proj-stack"><img class="ps-back" src="pcb_back.png" alt="" onerror="this.remove()"/><img class="ps-front" src="pcb.png" alt="STM32F405 Development Board PCB"/></div>
       <p class="proj-desc">Custom PCB projects spanning power management, sensor interfacing, and microcontroller breakout boards — from schematic capture to fabrication-ready Gerber files.</p>
@@ -894,7 +907,7 @@ html{scroll-padding-top:18px}
       <span href="#" class="proj-link">View project</span>
     </div>
     <div class="proj-card" data-id="4">
-      <span class="proj-num">05</span>
+      <span class="proj-num">06</span>
       <h3 class="proj-title">NYU ARC Robotics: <br>Team Ultraviolet</h3>
       <div class="proj-stack single"><img class="ps-front" src="arc_logo.png" alt="NYU ARC Robotics Team Ultraviolet"/></div>
       <p class="proj-desc">Supporting electronics for NYU’s combat robotics team — LTspice simulation and bench validation of the supercapacitor power circuit, controller repair, and training new members on robot wiring.</p>
@@ -902,7 +915,7 @@ html{scroll-padding-top:18px}
       <span href="#" class="proj-link">View project</span>
     </div>
     <div class="proj-card no-img" data-id="5">
-      <span class="proj-num">06</span>
+      <span class="proj-num">07</span>
       <h3 class="proj-title">Lower Body Exoskeleton</h3>
       <p class="proj-desc">Lower-limb exoskeleton for ACL rehabilitation with encoder-based PID control via L298N motor driver, achieving less than 5° joint overshoot.</p>
       <div class="proj-tags"><span class="proj-tag">Fusion 360</span><span class="proj-tag">Arduino</span><span class="proj-tag">C/C++</span></div>
@@ -1411,7 +1424,7 @@ const mq = document.getElementById('mq');
 //Project Click
 const PROJECTS = [
   {
-    num: '01 / 06', eye: 'PCB Design · Embedded Vision',
+    num: '01 / 07', eye: 'PCB Design · Embedded Vision',
     title: 'SharkFin <em>Rev 1.0</em>',
     tags: ['Altium Designer', 'STM32H743', 'OV5640', 'PCB Layout', 'Embedded Vision'],
     desc: 'A custom vision and tracking board built around the STM32H743VIH6 — a high-performance Cortex-M7 MCU. Features a 6-axis ICM-40609-D IMU for motion sensing, full power muxing between 5V LiPo and USB-C, triple LDO regulation (1.2V, 2.8V, 3.3V) for the camera and MCU rails, SD card logging, buzzer, SWD debug port, and a full peripheral breakout. Designed entirely in Altium Designer.',
@@ -1428,7 +1441,7 @@ const PROJECTS = [
     ]
   },
   {
-    num: '02 / 06', eye: 'Aerospace · Avionics',
+    num: '03 / 07', eye: 'Aerospace · Avionics',
     title: 'NYU Rogue Aerospace: <em>Payload Board</em>',
     link: 'https://www.nyurogueaerospace.com',
     linkLabel: 'nyurogueaerospace.com',
@@ -1449,7 +1462,7 @@ const PROJECTS = [
     ]
   },
   {
-    num: '03 / 06', eye: 'PCB Design · Drone Systems',
+    num: '04 / 07', eye: 'PCB Design · Drone Systems',
     title: 'Drone <em>Flight Controller</em>',
     tags: ['Altium Designer', 'STM32F405', 'PCB Layout & Routing', 'Power Systems'],
     desc: 'Designed a custom quadcopter flight controller PCB centered on the STM32F405 microcontroller. The board supports 4 brushless motor outputs (PWM ESC), a wide-range 5–36V power input with onboard regulation, USB-C for firmware flashing, SWD debug interface, BOOT and RESET buttons, and an iBUS receiver header — all routed in a compact octagonal form factor optimized for drone mounting.',
@@ -1465,7 +1478,7 @@ const PROJECTS = [
     ]
   },
   {
-    num: '04 / 06', eye: 'PCB Design · Electronics',
+    num: '05 / 07', eye: 'PCB Design · Electronics',
     title: 'Custom <em>PCB Design</em>',
     tags: ['Altium Designer', 'PCB Layout & Routing', 'Schematic Design'],
     desc: 'Designed a 2-layer STM32F405 development board in Altium Designer with breakout headers for SPI, I²C, UART, and ADC peripherals. Implemented a 24V→5V buck and 3.3V LDO power system for reliable MCU power delivery and integrated USB-C with ESD protection and differential pair routing, along with SWD debugging support.',
@@ -1480,7 +1493,7 @@ const PROJECTS = [
     ]
   },
   {
-    num: '05 / 06', eye: 'Robotics · Electronics',
+    num: '06 / 07', eye: 'Robotics · Electronics',
     title: 'NYU ARC Robotics: <em>Team Ultraviolet</em>',
     link: 'https://nyu-arc-robotics.com',
     linkLabel: 'nyu-arc-robotics.com',
@@ -1496,7 +1509,7 @@ const PROJECTS = [
     ]
   },
   {
-    num: '06 / 06', eye: 'Embedded Systems · Mechanical Design',
+    num: '07 / 07', eye: 'Embedded Systems · Mechanical Design',
     title: 'Lower Body <em>Exoskeleton</em>',
     tags: ['Fusion 360', 'Arduino', 'C/C++'],
     desc: 'Engineered a lower-limb exoskeleton with embedded motor control for ACL rehabilitation. Implemented encoder-based actuation using L298N driver for stable knee and ankle support under variable loads.',
@@ -1504,6 +1517,20 @@ const PROJECTS = [
       { n:'01', t:'<strong>Closed-loop control</strong> — encoder feedback for real-time smooth actuation.' },
       { n:'02', t:'<strong>L298N motor driver</strong> — handles variable torque across rehab exercises.' },
       { n:'03', t:'<strong>Lightweight frame</strong> — Fusion 360 aluminum structure minimizes user fatigue.' },
+    ]
+  },
+  {
+    num: '02 / 07', eye: 'Animatronics · Computer Vision · In progress',
+    title: 'Candy Racer: <em>Interactive Animatronic</em>',
+    tags: ['In progress', 'Python', 'MediaPipe', 'OpenCV', 'Blender', 'three.js'],
+    racer: 'img/racer.glb',
+    desc: 'An original candy racer character I am building as an interactive animatronic. A computer vision program tracks your hands, turns his head to follow them, and changes his expression based on your gesture. The 3D version here is playable: pull off a limb, or turn on your camera and give him a thumbs up. The physical build is in progress.',
+    highlights: [
+      { n:'01', t:'<strong>Hand tracking</strong> — follows the closest hand with MediaPipe and maps it to smoothed head motion, ±15° side to side and ±5° up and down.' },
+      { n:'02', t:'<strong>Gestures to emotions</strong> — hearts, thumbs up or down, a Thai wai, and a palm coming toward him each trigger a different expression.' },
+      { n:'03', t:'<strong>Stable reactions</strong> — a gesture has to hold for a moment before he reacts, and each emotion lingers, so his face never flickers.' },
+      { n:'04', t:'<strong>Pull-off limbs</strong> — arms and legs pivot where they touch his body and snap back when released. The plan for the physical version is magnets.' },
+      { n:'05', t:'<strong>In progress</strong> — still developing the software and the physical character.' },
     ]
   },
 ];
@@ -1649,6 +1676,7 @@ const overlayHTML = `
         <img id="projImgBack" style="width:320px;display:none"/>
       </div>
       <div class="proj-model" id="projModel" style="display:none"><button class="pm-flip" type="button">Flip board ↻</button><span class="pm-hint">↖ Drag to rotate</span></div>
+      <div class="proj-racer" id="projRacer" style="display:none"></div>
       <div class="proj-gallery" id="projGallery" style="display:none"></div>
     </div>
     <div id="projGalleryBelow" style="display:none;gap:10px;margin-bottom:48px;flex-wrap:wrap"></div>
@@ -1687,6 +1715,10 @@ document.querySelectorAll('.proj-card').forEach(card => {
     if (p.model && window.ProjModel && window.ProjModel.show(pmBox, p.model)) {
       pmBox.style.display = 'block'; imgEl.style.display = 'none'; imgBackEl.style.display = 'none';
     } else { pmBox.style.display = 'none'; window.ProjModel && window.ProjModel.hide(); }
+    // candy racer: live character, created the first time it is opened
+    const racerBox = document.getElementById('projRacer');
+    racerBox.style.display = p.racer ? 'block' : 'none';
+    if (p.racer && window.Racer && !window.racer) window.racer = Racer.mount(racerBox, { model: p.racer, badge: 'In progress' });
     // photo gallery (used by projects with no PCB render)
     const galEl = document.getElementById('projGallery');
     const galBelow = document.getElementById('projGalleryBelow');
@@ -1707,6 +1739,7 @@ document.querySelectorAll('.proj-card').forEach(card => {
       galEl.style.display = 'none';
       document.querySelector('#projOverlay .proj-images-wrap').style.display = 'flex';
     }
+    if (p.racer) document.querySelector('#projOverlay .proj-images-wrap').style.display = 'none';
     document.getElementById('projTags').innerHTML    = p.tags.map(t => `<span style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border:1px solid rgba(61,155,255,.2);color:#3d9bff">${t}</span>`).join('') + (p.link ? `<a href="${p.link}" target="_blank" style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border:1px solid rgba(255,255,255,.2);color:#ffffff;text-decoration:none;transition:background .2s" onmouseenter="this.style.background='rgba(255,255,255,.08)'" onmouseleave="this.style.background='none'">🔗 ${p.linkLabel}</a>` : '');
     document.getElementById('projHL').innerHTML      = p.highlights.map(h =>
       `<div style="display:flex;gap:14px;padding:16px 20px;background:#071525;border:1px solid rgba(61,155,255,.1)">
@@ -1722,7 +1755,7 @@ document.querySelectorAll('.proj-card').forEach(card => {
 // Back button
 projBack.addEventListener('click', () => {
   window.ProjModel && window.ProjModel.hide();
-  overlay.style.transform = 'translateX(100%)';
+  window.racer && window.racer.stopCamera(); overlay.style.transform = 'translateX(100%)';
   document.body.style.overflow = ''; document.documentElement.style.overflow = '';
 });
 
@@ -1730,7 +1763,7 @@ projBack.addEventListener('click', () => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     window.ProjModel && window.ProjModel.hide();
-    overlay.style.transform = 'translateX(100%)';
+    window.racer && window.racer.stopCamera(); overlay.style.transform = 'translateX(100%)';
     document.body.style.overflow = ''; document.documentElement.style.overflow = '';
   }
 });
@@ -2362,5 +2395,6 @@ window.ProjModel=(function(){
 })();
 </script>
 <script src="js/nosedemo.js?v=2"></script>
+<script src="js/racer.js"></script>
 </body>
 </html>
