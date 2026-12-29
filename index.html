@@ -58,6 +58,7 @@ nav.scrolled{border-color:var(--line)}
 .hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(61,155,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(61,155,255,.03) 1px,transparent 1px);background-size:64px 64px;animation:gridScroll 30s linear infinite}
 @keyframes gridScroll{from{transform:translateY(0)}to{transform:translateY(64px)}}
 .hero-text{position:relative;z-index:2;padding-bottom:8px}
+@media(min-width:901px){.hero-text{padding-bottom:56px}}
 .hero-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .7s .15s forwards}
 .hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
 .hero-name{font-family:'Fraunces',serif;font-size:clamp(48px,8.5vw,120px);font-weight:200;line-height:.93;letter-spacing:-.03em;margin-bottom:32px;opacity:0;animation:fadeUp .8s .3s forwards}
